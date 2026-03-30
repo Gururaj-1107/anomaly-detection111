@@ -1,0 +1,45 @@
+# ═══════════════════════════════════════════════════════════════
+#  SentinelAI — requirements.txt
+#  ✅ Pinned for Python 3.13.x (Windows compatible)
+#  PyTorch CPU-only (no GPU needed)
+# ═══════════════════════════════════════════════════════════════
+
+# ── Web Framework ──────────────────────────────────────────────
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+websockets==13.1
+pydantic==2.10.3
+pydantic-settings==2.6.1
+python-multipart==0.0.18
+
+# ── Async / HTTP ───────────────────────────────────────────────
+httpx==0.28.1
+aiofiles==24.1.0
+requests==2.32.3
+
+# ── Data & Scientific ──────────────────────────────────────────
+numpy==2.2.0
+pandas==2.2.3
+scipy==1.14.1
+
+# ── Machine Learning ───────────────────────────────────────────
+scikit-learn==1.6.0
+joblib==1.4.2
+
+# ── Time-Series ────────────────────────────────────────────────
+statsmodels==0.14.4
+
+# ── Explainability ─────────────────────────────────────────────
+shap==0.46.0
+matplotlib==3.10.0
+
+# ── LLM APIs ───────────────────────────────────────────────────
+google-generativeai==0.8.3
+groq==0.13.0
+
+# ── Utilities ──────────────────────────────────────────────────
+python-dotenv==1.0.1
+
+# NOTE: PyTorch is installed separately via the install script
+# because it needs a special index URL and the version depends
+# on what Python 3.13 wheels are available on the CDN.

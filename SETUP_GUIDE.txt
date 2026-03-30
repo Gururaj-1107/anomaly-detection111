@@ -1,0 +1,299 @@
+# ═══════════════════════════════════════════════════════════════
+#  SentinelAI — Multi-Signal Anomaly Detection System
+#  COMPLETE SETUP GUIDE (VS Code + Local Development)
+# ═══════════════════════════════════════════════════════════════
+
+## WHAT YOU WILL GET
+  ┌─────────────────────────────────────────────────────┐
+  │  🌐  Frontend  →  http://localhost:5173             │
+  │  ⚙️   Backend   →  http://localhost:8000             │
+  │  📖  API Docs  →  http://localhost:8000/docs        │
+  └─────────────────────────────────────────────────────┘
+
+Pages available:
+  • Dashboard    — Overview, KPIs, timeline chart
+  • Live Stream  — Real-time WebSocket sensor monitoring
+  • Anomalies    — Browse all detections, give feedback
+  • AI Explain   — Gemini + Groq root cause analysis
+  • Metrics      — F1, Precision, Recall per model
+
+
+═══════════════════════════════════════════════════════════════
+  STEP 1 — PREREQUISITES (Install these first)
+═══════════════════════════════════════════════════════════════
+
+  ✅ Python 3.10 or 3.11
+     Download: https://www.python.org/downloads/
+     ⚠️  During install → check "Add Python to PATH"
+     Verify: open Terminal → type: python --version
+
+  ✅ Node.js 18 or 20
+     Download: https://nodejs.org/  (choose LTS version)
+     Verify: open Terminal → type: node --version
+
+  ✅ VS Code
+     Download: https://code.visualstudio.com/
+     Recommended extensions:
+       - Python (Microsoft)
+       - ES7+ React/Redux/React-Native snippets
+       - Tailwind CSS IntelliSense
+
+  ✅ Git (optional but recommended)
+     Download: https://git-scm.com/
+
+
+═══════════════════════════════════════════════════════════════
+  STEP 2 — OPEN PROJECT IN VS CODE
+═══════════════════════════════════════════════════════════════
+
+  1. Extract the downloaded ZIP file to any folder
+     Example: C:\Projects\anomaly-detection\  (Windows)
+              ~/Projects/anomaly-detection/   (Mac/Linux)
+
+  2. Open VS Code
+
+  3. Click: File → Open Folder
+
+  4. Navigate to the extracted folder "anomaly-detection"
+     and click "Select Folder" / "Open"
+
+  5. You should see this structure in the Explorer panel:
+     anomaly-detection/
+     ├── backend/
+     │   ├── main.py
+     │   ├── .env          ← API keys already set!
+     │   ├── requirements.txt
+     │   ├── data/
+     │   ├── models/
+     │   └── services/
+     ├── frontend/
+     │   ├── src/
+     │   ├── package.json
+     │   └── index.html
+     ├── docker-compose.yml
+     └── SETUP_GUIDE.txt   ← this file
+
+
+═══════════════════════════════════════════════════════════════
+  STEP 3 — OPEN TWO TERMINALS IN VS CODE
+═══════════════════════════════════════════════════════════════
+
+  In VS Code:  Terminal → New Terminal  (or Ctrl + `)
+
+  You need TWO terminals side by side:
+  Click the "Split Terminal" button (icon looks like two panels)
+  OR press: Ctrl+Shift+5  (Windows/Linux)
+            Cmd+Shift+5   (Mac)
+
+  ┌─────────────────────┬─────────────────────┐
+  │   TERMINAL 1        │   TERMINAL 2        │
+  │   (Backend)         │   (Frontend)        │
+  └─────────────────────┴─────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════
+  STEP 4 — SET UP BACKEND (Terminal 1)
+═══════════════════════════════════════════════════════════════
+
+  Copy-paste these commands ONE BY ONE into Terminal 1:
+
+  ── Navigate to backend ──
+  cd backend
+
+  ── Create Python virtual environment ──
+  python -m venv venv
+
+  ── Activate virtual environment ──
+  Windows:
+    venv\Scripts\activate
+
+  Mac/Linux:
+    source venv/bin/activate
+
+  You should see (venv) at the start of your terminal prompt.
+
+  ── Install dependencies (takes 3-5 minutes) ──
+  pip install -r requirements.txt
+
+  ── Create folders ──
+  mkdir -p data models/saved
+
+  ── Start the backend server ──
+  python main.py
+
+  ✅ SUCCESS looks like:
+     INFO:     Started server process
+     INFO:     Uvicorn running on http://0.0.0.0:8000
+     INFO:     Dataset loaded: (XXXX, XX)
+     INFO:     Auto-training started...
+
+  ⚠️  The system will auto-train all 6 models on startup.
+      This takes 2-5 minutes. The frontend will show a
+      training progress bar during this time.
+
+  🔗 Test it: open browser → http://localhost:8000/health
+
+
+═══════════════════════════════════════════════════════════════
+  STEP 5 — SET UP FRONTEND (Terminal 2)
+═══════════════════════════════════════════════════════════════
+
+  Copy-paste these commands ONE BY ONE into Terminal 2:
+
+  ── Navigate to frontend (from project root) ──
+  cd frontend
+
+  ── Install Node.js packages (takes 1-2 minutes) ──
+  npm install
+
+  ── Start the frontend dev server ──
+  npm run dev
+
+  ✅ SUCCESS looks like:
+     VITE v5.x.x  ready in XXXms
+     ➜  Local:   http://localhost:5173/
+     ➜  Network: use --host to expose
+
+  🔗 Open browser → http://localhost:5173
+
+
+═══════════════════════════════════════════════════════════════
+  STEP 6 — USE THE APPLICATION
+═══════════════════════════════════════════════════════════════
+
+  1. Open your browser (Chrome recommended)
+
+  2. Go to: http://localhost:5173
+
+  3. You will see the SentinelAI dashboard loading
+
+  4. Wait for training to complete (sidebar shows progress bar)
+     Usually takes 2-5 minutes on first run.
+
+  5. Once "System: Online" appears in the sidebar:
+
+     📊 Dashboard    → Overview of all anomaly data
+     ⚡ Live Stream  → Click "Start Stream" for real-time data
+     🚨 Anomalies    → Browse detections, click rows to expand
+     🧠 AI Explain   → Click "Analyze with AI" for LLM analysis
+     📈 Metrics      → See F1/Precision/Recall per model
+
+  6. For NASA CMAPSS data (optional upgrade):
+     - Download from: https://www.nasa.gov/content/prognostics-center-of-excellence-data-set-repository
+     - Or: https://ti.arc.nasa.gov/tech/dash/groups/pcoe/prognostic-data-repository/
+     - Place train_FD001.txt, train_FD002.txt etc. in backend/data/
+     - Restart the backend — it will auto-detect the real files
+
+
+═══════════════════════════════════════════════════════════════
+  TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+  ❌ "python not found" or "python3 not found"
+     → Reinstall Python and check "Add to PATH" during install
+     → Windows: try "py" instead of "python"
+
+  ❌ "pip: command not found"
+     → Use: python -m pip install -r requirements.txt
+
+  ❌ "venv\Scripts\activate" fails on Windows
+     → Run in PowerShell: Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+     → Then retry activate
+
+  ❌ Port 8000 already in use
+     → Windows: netstat -ano | findstr :8000  then  taskkill /PID <PID> /F
+     → Mac/Linux: lsof -i :8000  then  kill -9 <PID>
+
+  ❌ Port 5173 already in use
+     → npm run dev -- --port 3000  (use port 3000 instead)
+
+  ❌ "Module not found" errors
+     → Make sure you ran: pip install -r requirements.txt
+     → Make sure venv is activated (you see "(venv)" in terminal)
+
+  ❌ Frontend shows "Failed to fetch"
+     → Make sure backend is running on port 8000
+     → Check Terminal 1 has no errors
+
+  ❌ "Training failed" error
+     → Check backend terminal for the error message
+     → Likely a missing package: pip install <package>
+
+  ❌ LLM analysis shows "API key not configured"
+     → Check backend/.env file
+     → Make sure GEMINI_API_KEY and GROQ_API_KEY are set
+
+  ❌ SHAP install fails on Windows
+     → pip install shap --only-binary :all:
+     → Or skip and ML models will use fallback explanations
+
+  ❌ PyTorch install fails
+     → Visit: https://pytorch.org/get-started/locally/
+     → Select your OS and install the CPU version
+
+
+═══════════════════════════════════════════════════════════════
+  QUICK REFERENCE — KEY URLS
+═══════════════════════════════════════════════════════════════
+
+  Frontend Dashboard:  http://localhost:5173
+  Backend API Root:    http://localhost:8000
+  Interactive API Doc: http://localhost:8000/docs
+  Health Check:        http://localhost:8000/health
+  API Status:          http://localhost:8000/api/status
+  Dataset Info:        http://localhost:8000/api/dataset/info
+  Anomalies List:      http://localhost:8000/api/anomalies
+  Model Metrics:       http://localhost:8000/api/metrics
+
+
+═══════════════════════════════════════════════════════════════
+  ARCHITECTURE SUMMARY
+═══════════════════════════════════════════════════════════════
+
+  MODELS (all 6 trained simultaneously):
+  ┌─────────────────────────────────────────────────────┐
+  │ Statistical     Dynamic Threshold (EWMA)            │
+  │                 Seasonal Decomposition (STL)         │
+  │ ML              Isolation Forest + SHAP              │
+  │                 One-Class SVM + Correlation          │
+  │ Deep Learning   LSTM Autoencoder                    │
+  │                 TranAD (Transformer)                 │
+  └─────────────────────────────────────────────────────┘
+
+  LLM INTEGRATION:
+  ┌─────────────────────────────────────────────────────┐
+  │ Groq (Llama3-70b)  Fast alerts (<2s latency)        │
+  │ Gemini 1.5 Flash   Deep root cause analysis         │
+  └─────────────────────────────────────────────────────┘
+
+  DATA FLOW:
+  NASA CMAPSS / Synthetic → Preprocessing → Feature Engineering
+  → 6 Models → Weighted Ensemble → REST API / WebSocket
+  → React Dashboard → LLM Explainability
+
+
+═══════════════════════════════════════════════════════════════
+  STOPPING THE APP
+═══════════════════════════════════════════════════════════════
+
+  In each terminal, press: Ctrl + C
+
+  To restart:
+  Terminal 1 (backend):  python main.py
+  Terminal 2 (frontend): npm run dev
+
+
+═══════════════════════════════════════════════════════════════
+  TEAM / HACKATHON DEMO TIPS
+═══════════════════════════════════════════════════════════════
+
+  1. Start with Dashboard → show real anomaly timeline
+  2. Go to Live Stream → click Start → show real-time detection
+  3. Go to Anomalies → expand a critical row → show model scores
+  4. Go to AI Explain → click Analyze → show Gemini analysis
+  5. Go to Metrics → show F1/Precision per model comparison
+  6. Mention adaptive learning: click Confirmed/False Positive
+     buttons to show operator feedback loop
+
+  API documentation at http://localhost:8000/docs is great
+  to show technical judges the full API surface.

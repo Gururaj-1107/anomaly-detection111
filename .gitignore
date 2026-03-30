@@ -1,0 +1,44 @@
+# ── Python ──────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+*.egg
+
+# ── Environment / Secrets ────────────────────────
+.env
+.env.local
+.env.*.local
+backend/.env
+
+# ── Node / Frontend ──────────────────────────────
+node_modules/
+frontend/dist/
+frontend/.env.local
+
+# ── ML Models & Large Data ───────────────────────
+backend/models/saved/
+backend/data/*.csv
+backend/data/*.parquet
+backend/data/*.h5
+*.pkl
+*.joblib
+
+# ── Logs ─────────────────────────────────────────
+*.log
+logs/
+
+# ── OS ───────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── IDE ──────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
